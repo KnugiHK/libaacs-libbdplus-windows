@@ -32,6 +32,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         name: Checkout project
+      - name: Cache downloaded source tarballs
+        uses: actions/cache@v6
+        with:
+          path: build-libaacs-dl
+          key: source-tarballs-${{ hashFiles('Makefile') }}
       - name: Install prerequisites
         run: |
           sudo apt-get update
